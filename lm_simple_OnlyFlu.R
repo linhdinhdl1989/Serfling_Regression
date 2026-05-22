@@ -135,7 +135,7 @@ rm(gp01)
 # + We calculate two age and sex groupings 60 to 70 and 80y +. Shrinking by age
 # possibly avoid confusion bias associated with different structures
 # age of the different educational groups (which would prevent their comparison)
-# + 1º We eliminate the data of the identified epidemic months to make a new prediction,
+# +  We eliminate the data of the identified epidemic months to make a new prediction,
 # replacing them with NA
 # + Then we independently model each age group and educational level to define threshold
 # of overmortality (upr).

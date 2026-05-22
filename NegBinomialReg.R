@@ -104,7 +104,7 @@ dtset[, winter.months:= ifelse(month %in% 4:9, F,T)]
 dtset.all[, winter.months:= ifelse(month %in% 4:9, F,T)]
 
 
-## Identifica periodo epidemicos:
+## Identify epidemic periods
 dtset.all[,epi.flu:=ifelse(dealth.flu > upr.flu,TRUE,FALSE)]
 dtset.all[,epi.all:=ifelse(dealth.all > upr.all,TRUE,FALSE)]
 
