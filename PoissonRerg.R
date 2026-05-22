@@ -21,7 +21,7 @@ dft.month2.long$gage <- factor(dft.month2.long$gage)
 dft.month2.long$educa <- factor(dft.month2.long$educa, c( "il","ba", "pr", "st" ))
 
 #-------------------------------------------------------------------------------
-# GLM Model by tempo=month and pesons.year as predictor
+# GLM Model 
 #      Identifies epidemic periods of overmortality
 #---------------------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ dft.month2.long[(gage!='all') | (educa!='all') ,
 # Create auxiliary variable mark-monthly in the middle of the month to graph in decimal years
 dtset[,month.brand:= min(year)+ (year-min(year)) +(month-1)/12 + 1/24 ]
 
-## variables para almacenar el efecto estacional (ciclo)
+## Variables to store the seasonal effect (cycle)
 omega1=(2*3.14159265)/12
 omega2=(4*3.14159265)/12
 

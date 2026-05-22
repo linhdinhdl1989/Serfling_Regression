@@ -19,10 +19,10 @@ dft[,year:= year(day)]
 dft[,month:= month(day)]
 dft[,nperiod:= (year-min(year))*12+month  ]
 range(dft$nperiod)
-dft[nperiod< (max(nperiod)-1) ] -> dft  ## quita ultimo mes datos incopletos
+dft[nperiod< (max(nperiod)-1) ] -> dft  
 range(dft$nperiod)  # 1 - 149
 
-# Agrega por meses
+# Aggregate by Month
 class(dft)
 cbind(names(dft))
 
@@ -40,7 +40,7 @@ for (i in  unique(dft.month$measure)) {
     write.csv(dft.month[measure==i,],file=nfile, row.names=F)
 }    
 
-## Agrega en solo en los dos grupos de edad usados en test-1
+
 
 dft.month2 <- dft.month
 dft.month2[,
@@ -64,8 +64,8 @@ for (i in  unique(dft.month2$measure)) {
           
            
 
-##  Pasa a formato largo
-###---- grupos decenales de edad
+## Convert to Long Format
+###---- Ten-year Age Groups
 melt(dft.month, 
      id.vars = c("nperiod", "year", "month",  "measure"), 
      measure.vars=c("il60","il70","il80","il90","basic60","basic70",
@@ -78,8 +78,7 @@ dft.month.long[variable=='all', c('educa','gage'):=list('all','all') ]
 names(dft.month2)
 
 
-
-###---- grupos 20 años
+###---- 20-Year Groups
 melt(dft.month2, 
      id.vars = c("nperiod", "year", "month",  "measure"), 
      measure.vars= c("all","ily","ilo","bay","bao","pry",

@@ -7,13 +7,13 @@ rm(list = ls())
 load('data/month.data.Rdata')
 rm(dft.month,dft.month2,dft.month.long)
 
-## Quita totales ('all'), dan problemas 
+
 dft.month2.long <-  dft.month2.long [(gage!='all') | (educa!='all') ]
-##  convierte a factores
+
 dft.month2.long$gage <- factor(dft.month2.long$gage)  
 dft.month2.long$educa <- factor(dft.month2.long$educa, c( "il","ba", "pr", "st" ))
  
-## reshape:
+
 dft.month2.long[(gage!='all') | (educa!='all') ,
                  .(dealth.flu=sum(value*(measure=='influenza')),  
                    dealth.all =sum(value*(measure=='alldeaths')),  

@@ -15,14 +15,14 @@ dft.month2.long$gage<- factor(dft.month2.long$gage,  c("o","y","all" ) )
 levels(dft.month2.long$educa)
 levels(dft.month2.long$gage)
 
-## Quita totales ('all'), dan problemas 
+
 dft.month2.long <-  dft.month2.long [(gage!='all') | (educa!='all') ]
-##  convierte a factores
+
 dft.month2.long$gage <- factor(dft.month2.long$gage)  
 dft.month2.long$educa <- factor(dft.month2.long$educa, c( "il","ba", "pr", "st" ))
 
 #-------------------------------------------------------------------------------
-# GLM Model by tempo=month and pesons.year as predictor
+# GLM Model
 #      Identifies epidemic periods of overmortality
 #---------------------------------------------------------------------------------
 
@@ -80,9 +80,9 @@ dtset$upr.all <-  exp(predicted$fit+predicted$se.fit*qnorm(0.975))
 
 
 
-### Prediciones realizadas por grupo de edad y nivel educativo
-### hay que agregar para todos los grupo de edad y niveles educativos
-### para definir umbrales epidemicos
+### Predictions by Age Group and Educational Level
+### Must be aggregated across all age groups and educational levels
+### to define epidemic thresholds
 cat(names(dtset))
 
 dtset[,.(
