@@ -327,23 +327,23 @@ dtset2[winter.months==T,
               persons.year  = sum(persons.year),
               persons.year.exc.flu = sum(persons.year*(sum(excess.flu)>0)),
               persons.year.exc.all = sum(persons.year*(sum(excess.all)>0))
-            ),.(year, gage, educa)] -> anual.resu
+            ),.(year, gage, educa)] -> annual.resu
 
-anual.resu[, ':='(SMR.flu = O.flu/E.flu ,
+annual.resu[, ':='(SMR.flu = O.flu/E.flu ,
                   SMR.all = O.flu/E.flu,
                   AR.flu = 10^5*excess.flu / persons.year.exc.flu,
                   AR.all = 10^5*excess.all / persons.year.exc.all
 )]
 
-# anual.resu[, ':='(AR.flu =  ifelse(AR.flu==0,NA,AR.flu), 
+# annual.resu[, ':='(AR.flu =  ifelse(AR.flu==0,NA,AR.flu), 
 #                   AR.all =  ifelse(AR.all==0,NA,AR.all))]
 
 
-# anual.resu
+# annual.resu
 
 ## visualize results
 gp01 <-
-  ggplot(anual.resu, aes(x=year, y=AR.flu, fill=educa)) + 
+  ggplot(annual.resu, aes(x=year, y=AR.flu, fill=educa)) + 
   geom_bar(stat="identity", position=position_dodge()) +
   facet_wrap(~gage, nrow=2) +
   theme(legend.position=c(0.35,.9),  legend.title = element_blank() )  +
@@ -353,7 +353,7 @@ gp01 <-
   theme(axis.text.x = element_text(angle = 90))
 
 gp02 <-
-  ggplot(anual.resu, aes(x=year, y=AR.all, fill=educa)) + 
+  ggplot(annual.resu, aes(x=year, y=AR.all, fill=educa)) + 
   geom_bar(stat="identity", position=position_dodge()) +
   facet_wrap(~gage, nrow=2) +
   theme(legend.position=c(0.35,.9), legend.title = element_blank()) +
@@ -368,7 +368,7 @@ rm(gp01,gp02)  # libera memoria
 
 
 
-anual.resu[,
+annual.resu[,
            .(O.flu=sum(O.flu),
              O.all=sum(O.all),
              E.flu=sum(E.flu),

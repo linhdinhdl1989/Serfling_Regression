@@ -175,12 +175,12 @@ rm(gp01,gp02)  # libera memoria
 ##---------------------------------------------------------------------------------------------
 # Epidemic.months <- dtset.all[,.(nperiod,year,month,month.brand,epi.flu,epi.all)]
 
-dtset2 <- dtset  ## copia para manipular: introducir NA
+dtset2 <- dtset  
 
 dtset2 <- merge (Epidemic.months, dtset2, 
                  by= intersect(names(dtset2), names( Epidemic.months) )) 
 
-## 1º hago copia de los valores de los fallecidos: !! cuidado con usar := (por referencia)
+
 dtset2$dealth.flu0        <- dtset2$dealth.flu
 dtset2$dealth.all0        <- dtset2$dealth.all
 
@@ -286,7 +286,7 @@ dtset2[,excess2.all:= ifelse(#epi.flu              &
   winter.months &
     dealth.all0 > upr2.all, dealth.all0-expected2.all,0)]
 
-## Gráfica esperado y observado
+
 melt(dtset2, 
      id.vars=1:6, 
      measure.vars= c("dealth.flu0", "dealth.all0", 
@@ -321,23 +321,23 @@ dtset2[winter.months==T,
          persons.year  = sum(persons.year),
          persons.year.exc.flu = sum(persons.year*(sum(excess.flu)>0)),
          persons.year.exc.all = sum(persons.year*(sum(excess.all)>0))
-       ),.(year, gage, educa)] -> anual.resu
+       ),.(year, gage, educa)] -> annual.resu
 
-anual.resu[, ':='(SMR.flu = O.flu/E.flu ,
+annual.resu[, ':='(SMR.flu = O.flu/E.flu ,
                   SMR.all = O.flu/E.flu,
                   AR.flu = 10^5*excess.flu / persons.year.exc.flu,
                   AR.all = 10^5*excess.all / persons.year.exc.all
 )]
 
-# anual.resu[, ':='(AR.flu =  ifelse(AR.flu==0,NA,AR.flu), 
+# annual.resu[, ':='(AR.flu =  ifelse(AR.flu==0,NA,AR.flu), 
 #                   AR.all =  ifelse(AR.all==0,NA,AR.all))]
 
 
-# anual.resu
+# annual.resu
 
 ## Visualize
 gp01 <-
-  ggplot(anual.resu, aes(x=year, y=AR.flu, fill=educa)) + 
+  ggplot(annual.resu, aes(x=year, y=AR.flu, fill=educa)) + 
   geom_bar(stat="identity", position=position_dodge()) +
   facet_wrap(~gage, nrow=2) +
   theme(legend.position=c(0.35,.9),  legend.title = element_blank() )  +
@@ -347,7 +347,7 @@ gp01 <-
   theme(axis.text.x = element_text(angle = 90))
 
 gp02 <-
-  ggplot(anual.resu, aes(x=year, y=AR.all, fill=educa)) + 
+  ggplot(annual.resu, aes(x=year, y=AR.all, fill=educa)) + 
   geom_bar(stat="identity", position=position_dodge()) +
   facet_wrap(~gage, nrow=2) +
   theme(legend.position=c(0.35,.9), legend.title = element_blank()) +
@@ -358,11 +358,11 @@ gp02 <-
 
 plot_grid(gp01,gp02, labels = c("A", "B" ), ncol = 2,  align = "h")
 
-rm(gp01,gp02)  # libera memoria
+rm(gp01,gp02) 
 
 
 
-anual.resu[,
+annual.resu[,
            .(O.flu=sum(O.flu),
              O.all=sum(O.all),
              E.flu=sum(E.flu),
